@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/coverage
+**/.git
+**/*.log
+frontend/dist
+backend/dist
+.husky
+docs

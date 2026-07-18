@@ -1,0 +1,72 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-simpleinvoice}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-simpleinvoice}
+      POSTGRES_DB: ${DB_NAME:-simpleinvoice}
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USERNAME:-simpleinvoice}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USERNAME: ${DB_USERNAME:-simpleinvoice}
+      DB_PASSWORD: ${DB_PASSWORD:-simpleinvoice}
+      DB_NAME: ${DB_NAME:-simpleinvoice}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-3600}
+      SEED_USER_EMAIL: ${SEED_USER_EMAIL:-reviewer@101digital.io}
+      SEED_USER_PASSWORD: ${SEED_USER_PASSWORD:-Password123!}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+    ports:
+      - '3000:3000'
+    depends_on:
+      db:
+        condition: service_healthy
+
+  seed:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    profiles: ['seed']
+    environment:
+      NODE_ENV: development
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USERNAME: ${DB_USERNAME:-simpleinvoice}
+      DB_PASSWORD: ${DB_PASSWORD:-simpleinvoice}
+      DB_NAME: ${DB_NAME:-simpleinvoice}
+      SEED_USER_EMAIL: ${SEED_USER_EMAIL:-reviewer@101digital.io}
+      SEED_USER_PASSWORD: ${SEED_USER_PASSWORD:-Password123!}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ['node', 'dist/database/seed/seed.js']
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:3000}
+    ports:
+      - '8080:80'
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
