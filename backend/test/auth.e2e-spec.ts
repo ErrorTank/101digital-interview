@@ -19,12 +19,12 @@ describe('Auth (e2e)', () => {
   it('logs in with valid credentials and returns a token, expiry and user', async () => {
     const response = await request(ctx.app.getHttpServer())
       .post('/auth/login')
-      .send(ctx.reviewer)
+      .send(ctx.demoUser)
       .expect(200);
 
     expect(response.body).toMatchObject({
       expiresIn: 3600,
-      user: { email: ctx.reviewer.email },
+      user: { email: ctx.demoUser.email },
     });
     expect(typeof response.body.accessToken).toBe('string');
   });
@@ -32,7 +32,7 @@ describe('Auth (e2e)', () => {
   it('rejects invalid credentials with 401', async () => {
     const response = await request(ctx.app.getHttpServer())
       .post('/auth/login')
-      .send({ email: ctx.reviewer.email, password: 'wrong-password' })
+      .send({ email: ctx.demoUser.email, password: 'wrong-password' })
       .expect(401);
 
     expect(response.body.message).toBe('Invalid email or password');
@@ -63,7 +63,7 @@ describe('Auth (e2e)', () => {
       .set('Authorization', `Bearer ${ctx.token}`)
       .expect(200);
 
-    expect(response.body).toMatchObject({ email: ctx.reviewer.email });
+    expect(response.body).toMatchObject({ email: ctx.demoUser.email });
     expect(typeof response.body.id).toBe('string');
   });
 });

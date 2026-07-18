@@ -31,7 +31,7 @@ async function seed(): Promise<void> {
       user = users.create({
         email,
         passwordHash: await bcrypt.hash(password, 10),
-        name: 'Reviewer',
+        name: 'Demo User',
       });
       user = await users.save(user);
     }

@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/layout/protected-route';
+import { GuestRoute } from '@/components/layout/guest-route';
 import { AppLayout } from '@/components/layout/app-layout';
 import { LoginPage } from '@/pages/login/login-page';
 import { InvoiceListPage } from '@/pages/invoices/list/invoice-list-page';
@@ -9,7 +10,9 @@ import { CreateInvoicePage } from '@/pages/invoices/create/create-invoice-page';
 export function AppRouter() {
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
+      <Route element={<GuestRoute />}>
+        <Route path="/login" element={<LoginPage />} />
+      </Route>
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route path="/invoices" element={<InvoiceListPage />} />

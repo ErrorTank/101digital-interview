@@ -1,8 +1,7 @@
 # Principles & Best Practices
 
-This project was built deliberately, not just to satisfy the checklist. A consistent
-set of engineering principles guided every decision, and each part of the stack uses
-the idioms recommended by its own framework.
+A consistent set of engineering principles guided every decision in this project, and
+each part of the stack follows the idioms recommended by its own framework.
 
 ## Guiding principles
 
@@ -15,12 +14,25 @@ the idioms recommended by its own framework.
 - **Declarative programming** — behaviour is expressed as configuration and pure
   functions: declarative routes and validation schemas, pure domain functions for
   totals and Overdue status, and components that render from data.
+- **Functional programming** — the natural result of the declarative style: alongside
+  the configuration objects (routes, Zod/`class-validator` schemas, DataGrid columns),
+  the work is carried out by small **pure functions** that take input and return output
+  with no side effects — `calculateTotals`, `deriveDisplayStatus`, `parseInvoiceListParams`,
+  `formatMoney`. State is transformed immutably (e.g. `useObjectState`'s spread-based
+  updates) rather than mutated. Pure functions are trivial to test and reason about,
+  which is why the domain logic needs no mocks.
 - **Single Responsibility** — small, focused units. Instances live in `lib/`, pure
   helpers in `utils/`, cross-cutting state in `context/`, and each page owns its own
   local hooks and data access.
 - **Simplicity over over-engineering — but reliable** — the system is designed to work
   like a maintainable whole: consistent API envelopes, fail-fast configuration
   validation, guarded routes, and meaningful tests — without speculative layers.
+
+These principles are not applied in isolation; they reinforce one another. Declarative
+configuration is executed by pure functions (functional programming); pure functions
+have a single responsibility and are duplicated nowhere (SRP + DRY); and keeping each
+unit small and side-effect-free is what keeps the whole thing simple. The result is an
+architecture where the same predictable shape repeats across every feature.
 
 ## Framework best practices
 
@@ -38,8 +50,8 @@ page-specific code. The client never recomputes business values.
 
 ## Code hygiene
 
-- **No comments in application code** — names and structure carry the intent; the code
-  reads as documentation.
+- **Self-documenting code** — clear names and structure carry the intent, so the code
+  reads on its own; documentation lives here in `docs/` rather than scattered inline.
 - **ESLint + Prettier** enforced consistently across both workspaces, with a Husky +
   lint-staged pre-commit hook so only clean, formatted code is committed.
 - **Type safety** end to end — the frontend's API types mirror the backend's DTO

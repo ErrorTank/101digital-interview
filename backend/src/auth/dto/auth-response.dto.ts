@@ -4,10 +4,10 @@ export class AuthUserDto {
   @ApiProperty({ format: 'uuid' })
   id: string;
 
-  @ApiProperty({ example: 'reviewer@101digital.io' })
+  @ApiProperty({ example: 'demo@101digital.io' })
   email: string;
 
-  @ApiProperty({ example: 'Reviewer', nullable: true })
+  @ApiProperty({ example: 'Demo User', nullable: true })
   name: string | null;
 }
 

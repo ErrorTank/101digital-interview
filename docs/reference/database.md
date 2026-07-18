@@ -25,7 +25,7 @@ A customer is **not** a separate table — customer fields are embedded directly
 
 ## Table: `users`
 
-Authentication principals. One default reviewer account is seeded.
+Authentication principals. One default account is seeded.
 
 | Column          | Type           | Nullable | Notes                              |
 | --------------- | -------------- | -------- | ---------------------------------- |
@@ -105,9 +105,9 @@ Line items, modelled as a one-to-many child of `invoices`.
 - `FOREIGN KEY (invoice_id) → invoices(invoice_id) ON DELETE CASCADE` — deleting an
   invoice removes its items.
 
-The assessment requires exactly one line item per invoice; that rule is enforced in
-the service layer, while the schema is intentionally 1:N to allow multiple items in
-future without a migration (see [ADR: One-to-many line items](#adr-one-to-many-line-items)).
+Each invoice currently has exactly one line item; that rule is enforced in the service
+layer, while the schema is intentionally 1:N to allow multiple items in future without
+a migration (see [ADR: One-to-many line items](#adr-one-to-many-line-items)).
 
 ---
 
@@ -118,22 +118,21 @@ future without a migration (see [ADR: One-to-many line items](#adr-one-to-many-l
 **Decision.** Store customer fields as columns on `invoices` rather than a separate
 `customers` table.
 
-**Why.** The specification explicitly permits either approach. Each invoice captures
-the customer as it was at issue time; there is no requirement to manage customers as
-independent, reusable entities, deduplicate them, or edit them across invoices.
-Embedding keeps reads single-row (no join for the list or detail screens) and matches
-the KISS principle. If customer management becomes a requirement, the embedded columns
-can be extracted into a `customers` table later.
+**Why.** Each invoice captures the customer as it was at issue time; there is no need
+to manage customers as independent, reusable entities, deduplicate them, or edit them
+across invoices. Embedding keeps reads single-row (no join for the list or detail
+screens) and matches the KISS principle. If customer management becomes a need, the
+embedded columns can be extracted into a `customers` table later.
 
 ### ADR: One-to-many line items
 
 **Decision.** Model line items in a separate `invoice_items` table (1:N) even though
-the assessment requires exactly one item per invoice.
+each invoice currently has exactly one item.
 
-**Why.** The specification says the data model _may_ be designed to support multiple
-items in future. A separate table makes that future free (no schema migration), while
-the single-item rule is cheaply enforced in the service layer today. The alternative —
-embedding a single item on the invoice — would require a breaking migration later.
+**Why.** Supporting multiple items per invoice in future should be free. A separate
+table makes that possible with no schema migration, while the single-item rule is
+cheaply enforced in the service layer today. The alternative — embedding a single item
+on the invoice — would require a breaking migration later.
 
 ### ADR: Money as `numeric(14,2)`
 
@@ -153,17 +152,17 @@ arithmetic remains server-side.
 **Why.** Overdue depends on the current date relative to `due_date`; persisting it
 would make the value stale the moment the clock advances and would require a
 background job to keep correct. Deriving it at read time is always correct and
-stateless, exactly as the specification requires.
+stateless.
 
 ### ADR: Schema Synchronization
 
 **Decision.** Use TypeORM `synchronize: true` outside production and `false` in
 production.
 
-**Why.** For an assessment, `synchronize` gives reviewers a zero-migration,
-single-command startup — the schema always matches the entities. In production,
-automatic schema alteration is dangerous (it can drop or rewrite columns), so it is
-disabled there; a real deployment would use explicit migrations.
+**Why.** In development, `synchronize` gives a zero-migration, single-command
+startup — the schema always matches the entities. In production, automatic schema
+alteration is dangerous (it can drop or rewrite columns), so it is disabled there; a
+real deployment would use explicit migrations.
 
 ---
 

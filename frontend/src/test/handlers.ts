@@ -8,7 +8,7 @@ const VALID_TOKEN = 'test-access-token';
 const USER = {
   id: '11111111-1111-1111-1111-111111111111',
   email: TEST_CREDENTIALS.email,
-  name: 'Reviewer',
+  name: 'Demo User',
 };
 
 interface Store {

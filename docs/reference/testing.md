@@ -16,10 +16,10 @@ These cover the pure functions with no I/O and no mocking:
 - `calculateTotals` — subtotal, tax, discount, total, balance, and rounding.
 - `deriveDisplayStatus` — the Overdue derivation rules.
 
-Run:
+Run (unit tests only):
 
 ```bash
-pnpm test
+pnpm --filter backend test:unit
 ```
 
 ### 2. API tests — real HTTP against a real database
@@ -36,8 +36,10 @@ self-contained.
 Run (requires Docker):
 
 ```bash
-pnpm test:e2e
+pnpm --filter backend test:e2e
 ```
+
+Both backend suites (unit + API) run together with `pnpm test:be`.
 
 The API suites cover the authentication flow and the full invoice lifecycle —
 creation (including server-side totals, validation rules, and duplicate handling),
@@ -52,11 +54,13 @@ the source of truth for the exact cases.
 - **API tests** are the primary source of confidence: they verify behaviour the way a
   client experiences it, and catch integration issues (validation, guards, SQL,
   constraints) that mocked unit tests would miss. For a backend, an "integration" test
-  and an "end-to-end" test through HTTP are the same thing — so a single API test
-  satisfies the specification's "integration or end-to-end" requirement.
+  and an "end-to-end" test through HTTP are effectively the same thing, so the API
+  tests cover both.
 
 Browser-based end-to-end tooling (Cypress, Playwright) is intentionally **not** used —
-it is outside the specification's scope for this backend-focused testing requirement.
+the backend is exercised through HTTP and the frontend through the user's perspective,
+which together give integration-level confidence without the cost of a full browser
+suite.
 
 ## Frontend tests — user behaviour
 
@@ -74,16 +78,14 @@ responses are stubbed by a small in-memory backend that mirrors the real API con
 (search, filter, sort, pagination, validation, and conflict handling). This gives
 integration-level confidence without a running backend.
 
-Covered flows: signing in and being redirected, rejected credentials and field
-validation, the protected-route guard redirecting unauthenticated users, listing with
-search/filter/sort/pagination, viewing invoice detail, and the create flow (success +
-redirect, validation, and duplicate handling). Pure helpers (`formatMoney`,
-`formatDate`) have small unit tests.
+Coverage spans the main user journeys — authentication and route guards, the invoice
+list, detail, and creation — exercising both success and failure paths. Pure helpers
+have small unit tests.
 
 Run:
 
 ```bash
-pnpm --filter frontend test           # run once
+pnpm test:fe                          # run once
 pnpm --filter frontend test:coverage  # with coverage
 ```
 

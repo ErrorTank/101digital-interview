@@ -34,7 +34,11 @@ pnpm db:up && pnpm seed
 pnpm dev                           # backend :3000 + frontend :5173
 ```
 
-**Default reviewer login:** `reviewer@101digital.io` / `Password123!`
+- Frontend → http://localhost:5173
+- Backend API → http://localhost:3000
+- Swagger UI → http://localhost:3000/api/docs
+
+**Default login:** `demo@101digital.io` / `Password123!`
 
 Full details in [Installation & Setup](docs/reference/installation.md).
 
@@ -44,12 +48,12 @@ Full details in [Installation & Setup](docs/reference/installation.md).
 
 ### Getting Started
 
-| Topic                                                                              | Description                                               |
-| ---------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| [Installation & Setup](docs/reference/installation.md)                             | Run the stack with and without Docker, environment, ports |
-| [Development & Tooling](docs/reference/development.md)                             | Root commands, linting, formatting, pre-commit hooks      |
-| [Seeding the Database](docs/reference/seeding.md)                                  | Populate sample data and the default reviewer account     |
-| [Default Credentials](docs/reference/installation.md#default-reviewer-credentials) | Reviewer login for evaluating the app                     |
+| Topic                                                                           | Description                                               |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [Installation & Setup](docs/reference/installation.md)                          | Run the stack with and without Docker, environment, ports |
+| [Development & Tooling](docs/reference/development.md)                          | Root commands, linting, formatting, pre-commit hooks      |
+| [Seeding the Database](docs/reference/seeding.md)                               | Populate sample data and the default user account         |
+| [Default Credentials](docs/reference/installation.md#default-login-credentials) | Login used to access the app                              |
 
 ### Reference
 
@@ -62,15 +66,15 @@ Full details in [Installation & Setup](docs/reference/installation.md).
 
 ### Explanation
 
-| Topic                                                              | Description                                                      |
-| ------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| [Architecture Overview](docs/explanation/architecture.md)          | System components, request flow, technology choices              |
-| [Frontend Architecture](docs/explanation/frontend-architecture.md) | Routing, auth guard, data fetching, forms and structure          |
-| [Authentication](docs/explanation/authentication.md)               | JWT issuance, guards, token configuration                        |
-| [Business Logic](docs/explanation/business-logic.md)               | Total calculations, Overdue derivation, validation rules         |
-| [Principles & Best Practices](docs/explanation/principles.md)      | The engineering principles and framework idioms applied          |
-| [Assumptions & Decisions](docs/explanation/assumptions.md)         | Design decisions and how specification ambiguities were resolved |
-| [Known Limitations](docs/explanation/known-limitations.md)         | Out-of-scope items and honest gaps                               |
+| Topic                                                              | Description                                              |
+| ------------------------------------------------------------------ | -------------------------------------------------------- |
+| [Architecture Overview](docs/explanation/architecture.md)          | System components, request flow, technology choices      |
+| [Frontend Architecture](docs/explanation/frontend-architecture.md) | Routing, auth guard, data fetching, forms and structure  |
+| [Authentication](docs/explanation/authentication.md)               | JWT issuance, guards, token configuration                |
+| [Business Logic](docs/explanation/business-logic.md)               | Total calculations, Overdue derivation, validation rules |
+| [Principles & Best Practices](docs/explanation/principles.md)      | The engineering principles and framework idioms applied  |
+| [Assumptions & Decisions](docs/explanation/assumptions.md)         | Notable product and design decisions and their reasoning |
+| [Known Limitations](docs/explanation/known-limitations.md)         | Out-of-scope items and honest gaps                       |
 
 ---
 

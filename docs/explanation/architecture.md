@@ -7,9 +7,8 @@ data; the frontend is a thin, declarative client.
 ## Why a monorepo
 
 A single repository keeps the frontend, backend, and shared tooling in lock-step:
-one install, one set of root commands, one linting/formatting configuration, and one
-place to review. It is managed with **pnpm workspaces**. (The specification allows
-either a monorepo or two repos; the monorepo was chosen for reviewer ergonomics.)
+one install, one set of root commands, one linting/formatting configuration, and a
+single place to work. It is managed with **pnpm workspaces**.
 
 ## Components
 

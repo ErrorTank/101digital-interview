@@ -9,10 +9,10 @@ import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import MenuItem from '@mui/material/MenuItem';
-import Alert from '@mui/material/Alert';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import type { CreateInvoicePayload } from '@/types';
 import { FormTextField } from '@/components/form/text-field';
+import { FormErrorAlert } from '@/components/form/form-error-alert';
+import { BackButton } from '@/components/layout/back-button';
 import { getApiErrorMessage } from '@/lib/api-client';
 import { useCreateInvoice } from '../api/use-invoices';
 import {
@@ -90,21 +90,13 @@ export function CreateInvoicePage() {
 
   return (
     <Stack spacing={3}>
-      <Button
-        startIcon={<ArrowBackIcon />}
-        onClick={() => navigate('/invoices')}
-        sx={{ alignSelf: 'flex-start' }}
-      >
-        Back to invoices
-      </Button>
+      <BackButton to="/invoices" label="Back to invoices" />
 
       <Typography variant="h1">New Invoice</Typography>
 
       <form onSubmit={onSubmit} noValidate>
         <Stack spacing={3}>
-          {errors.root ? (
-            <Alert severity="error">{errors.root.message}</Alert>
-          ) : null}
+          <FormErrorAlert message={errors.root?.message} />
 
           <Card>
             <CardContent>

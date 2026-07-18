@@ -45,8 +45,6 @@ export interface Invoice {
 export interface ListInvoicesParams {
   keyword?: string;
   status?: InvoiceStatus;
-  fromDate?: string;
-  toDate?: string;
   sortBy?: InvoiceSortField;
   sortOrder?: SortOrder;
   page?: number;

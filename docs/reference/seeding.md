@@ -1,8 +1,7 @@
 # Seeding & Default Credentials
 
 The backend ships with a seed script that populates the database with a default
-reviewer account and a diverse set of sample invoices, so the app can be evaluated
-immediately.
+user account and a diverse set of sample invoices, so the app is usable immediately.
 
 ## Run the seed
 
@@ -14,7 +13,7 @@ pnpm seed
 
 (Equivalent to `npm run seed` inside `backend/`.) The script:
 
-1. Creates the default reviewer user if it does not already exist.
+1. Creates the default user if it does not already exist.
 2. Clears and re-inserts the sample invoices, so it is safe to run repeatedly
    (idempotent).
 
@@ -22,19 +21,19 @@ The database must be running first (`pnpm db:up`, or the full `docker compose up
 
 ## Default credentials
 
-The reviewer account is created from environment variables
+The default account is created from environment variables
 (`SEED_USER_EMAIL` / `SEED_USER_PASSWORD`). With the provided defaults:
 
-| Field    | Value                    |
-| -------- | ------------------------ |
-| Email    | `reviewer@101digital.io` |
-| Password | `Password123!`           |
+| Field    | Value                |
+| -------- | -------------------- |
+| Email    | `demo@101digital.io` |
+| Password | `Password123!`       |
 
 Use these on the Login screen to access the application.
 
 ## What gets seeded
 
-- **1 reviewer user** (above).
+- **1 default user** (above).
 - **35 invoices**: the Appendix A reference record plus ~34 generated invoices.
 
 The generated data is intentionally diverse so that search, filtering, sorting, and

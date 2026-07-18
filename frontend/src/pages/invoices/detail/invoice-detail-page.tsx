@@ -1,17 +1,16 @@
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Divider from '@mui/material/Divider';
 import Alert from '@mui/material/Alert';
 import Skeleton from '@mui/material/Skeleton';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import type { Invoice } from '@/types';
 import { formatDate, formatMoney } from '@/utils/format';
-import { StatusBadge } from '@/components/common/status-badge';
+import { StatusBadge } from '../components/status-badge';
+import { BackButton } from '@/components/layout/back-button';
 import { useInvoice } from '../api/use-invoices';
 
 function DetailRow({ label, value }: { label: string; value: string }) {
@@ -148,18 +147,11 @@ function InvoiceDetail({ invoice }: { invoice: Invoice }) {
 
 export function InvoiceDetailPage() {
   const { id = '' } = useParams();
-  const navigate = useNavigate();
   const { data, isLoading, isError } = useInvoice(id);
 
   return (
     <Stack spacing={3}>
-      <Button
-        startIcon={<ArrowBackIcon />}
-        onClick={() => navigate('/invoices')}
-        sx={{ alignSelf: 'flex-start' }}
-      >
-        Back to invoices
-      </Button>
+      <BackButton to="/invoices" label="Back to invoices" />
 
       {isLoading ? (
         <Stack spacing={2}>

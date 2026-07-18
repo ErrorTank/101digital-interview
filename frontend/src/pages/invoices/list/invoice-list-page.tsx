@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -16,21 +16,28 @@ import {
 } from '@mui/x-data-grid';
 import type { Invoice, InvoiceSortField, InvoiceStatus } from '@/types';
 import { formatDate, formatMoney } from '@/utils/format';
-import { useDebouncedValue } from '@/hooks/use-debounced-value';
-import { StatusBadge } from '@/components/common/status-badge';
+import { useDebouncedSearch } from '@/hooks/use-debounced-search';
+import { useSyncParamsToUrl } from '@/hooks/use-sync-params-to-url';
+import { readInitialParams } from '@/hooks/use-search-params-state';
+import { useObjectState } from '@/hooks/use-object-state';
+import { StatusBadge } from '../components/status-badge';
 import { useInvoicesList } from '../api/use-invoices';
-import { useInvoiceListParams } from './use-invoice-list-params';
+import {
+  INVOICE_STATUSES,
+  parseInvoiceListParams,
+  type InvoiceListState,
+} from './invoice-list-params';
 
-const STATUS_OPTIONS: (InvoiceStatus | 'All')[] = [
-  'All',
-  'Draft',
-  'Pending',
-  'Paid',
-  'Overdue',
-];
+const STATUS_OPTIONS: (InvoiceStatus | 'All')[] = ['All', ...INVOICE_STATUSES];
 
 const columns: GridColDef<Invoice>[] = [
-  { field: 'invoiceNumber', headerName: 'Invoice #', flex: 1, minWidth: 140 },
+  {
+    field: 'invoiceNumber',
+    headerName: 'Invoice #',
+    flex: 1,
+    minWidth: 140,
+    sortable: false,
+  },
   {
     field: 'customer',
     headerName: 'Customer',
@@ -70,27 +77,43 @@ const columns: GridColDef<Invoice>[] = [
 
 export function InvoiceListPage() {
   const navigate = useNavigate();
-  const { params, update } = useInvoiceListParams();
 
-  const [searchInput, setSearchInput] = useState(params.keyword ?? '');
-  const debouncedSearch = useDebouncedValue(searchInput);
+  const { state: filters, bulkUpdate } = useObjectState<InvoiceListState>({
+    initialState: readInitialParams(parseInvoiceListParams),
+  });
+  useSyncParamsToUrl(filters);
 
-  useEffect(() => {
-    if ((params.keyword ?? '') !== debouncedSearch) {
-      update({ keyword: debouncedSearch });
-    }
-  }, [debouncedSearch, params.keyword, update]);
+  const patch = useCallback(
+    (next: Partial<InvoiceListState>, resetPage = true) =>
+      bulkUpdate({
+        ...next,
+        ...(resetPage && !('page' in next) ? { page: 1 } : {}),
+      }),
+    [bulkUpdate],
+  );
 
-  const { data, isLoading, isError } = useInvoicesList(params);
+  const commitKeyword = useCallback(
+    (keyword: string) => patch({ keyword: keyword || undefined }),
+    [patch],
+  );
+  const { input: searchInput, setInput: setSearchInput } = useDebouncedSearch({
+    value: filters.keyword ?? '',
+    onCommit: commitKeyword,
+  });
+
+  const { data, isLoading, isError } = useInvoicesList(filters);
 
   const paginationModel = useMemo<GridPaginationModel>(
-    () => ({ page: params.page - 1, pageSize: params.pageSize }),
-    [params.page, params.pageSize],
+    () => ({ page: filters.page - 1, pageSize: filters.pageSize }),
+    [filters.page, filters.pageSize],
   );
 
   const sortModel = useMemo<GridSortModel>(
-    () => [{ field: params.sortBy, sort: params.sortOrder }],
-    [params.sortBy, params.sortOrder],
+    () =>
+      filters.sortBy
+        ? [{ field: filters.sortBy, sort: filters.sortOrder ?? 'desc' }]
+        : [],
+    [filters.sortBy, filters.sortOrder],
   );
 
   return (
@@ -120,9 +143,9 @@ export function InvoiceListPage() {
         <TextField
           select
           label="Status"
-          value={params.status ?? 'All'}
+          value={filters.status ?? 'All'}
           onChange={(event) =>
-            update({
+            patch({
               status:
                 event.target.value === 'All'
                   ? undefined
@@ -158,14 +181,14 @@ export function InvoiceListPage() {
             disableRowSelectionOnClick
             paginationModel={paginationModel}
             onPaginationModelChange={(model) =>
-              update({ page: model.page + 1, pageSize: model.pageSize })
+              patch({ page: model.page + 1, pageSize: model.pageSize }, false)
             }
             sortModel={sortModel}
             onSortModelChange={(model) => {
               const next = model[0];
-              update({
-                sortBy: (next?.field as InvoiceSortField) ?? 'invoiceDate',
-                sortOrder: next?.sort ?? 'desc',
+              patch({
+                sortBy: next?.field as InvoiceSortField | undefined,
+                sortOrder: next?.sort ?? undefined,
               });
             }}
             pageSizeOptions={[10, 25, 50]}

@@ -46,7 +46,7 @@ Public. Exchanges credentials for a token.
 Request:
 
 ```json
-{ "email": "reviewer@101digital.io", "password": "Password123!" }
+{ "email": "demo@101digital.io", "password": "Password123!" }
 ```
 
 Response `200`:
@@ -57,8 +57,8 @@ Response `200`:
   "expiresIn": 3600,
   "user": {
     "id": "<uuid>",
-    "email": "reviewer@101digital.io",
-    "name": "Reviewer"
+    "email": "demo@101digital.io",
+    "name": "Demo User"
   }
 }
 ```

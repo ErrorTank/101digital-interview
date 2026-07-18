@@ -8,6 +8,6 @@ process.env.DB_NAME = process.env.DB_NAME ?? 'test';
 process.env.JWT_SECRET = process.env.JWT_SECRET ?? 'test-secret';
 process.env.JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN ?? '3600';
 process.env.SEED_USER_EMAIL =
-  process.env.SEED_USER_EMAIL ?? 'reviewer@101digital.io';
+  process.env.SEED_USER_EMAIL ?? 'demo@101digital.io';
 process.env.SEED_USER_PASSWORD =
   process.env.SEED_USER_PASSWORD ?? 'Password123!';

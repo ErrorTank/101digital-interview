@@ -34,6 +34,6 @@ export function makeInvoice(overrides: Partial<Invoice> = {}): Invoice {
 }
 
 export const TEST_CREDENTIALS = {
-  email: 'reviewer@101digital.io',
+  email: 'demo@101digital.io',
   password: 'Password123!',
 };

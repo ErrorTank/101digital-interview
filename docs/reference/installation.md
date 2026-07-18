@@ -68,12 +68,12 @@ pnpm dev              # backend (3000) + frontend (5173) together
 
 To stop the database afterwards: `pnpm db:down`.
 
-## Default reviewer credentials
+## Default login credentials
 
-| Field    | Value                    |
-| -------- | ------------------------ |
-| Email    | `reviewer@101digital.io` |
-| Password | `Password123!`           |
+| Field    | Value                |
+| -------- | -------------------- |
+| Email    | `demo@101digital.io` |
+| Password | `Password123!`       |
 
 These are seeded by the seed step and configurable via `SEED_USER_EMAIL` /
 `SEED_USER_PASSWORD`.

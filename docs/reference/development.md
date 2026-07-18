@@ -19,22 +19,22 @@ This installs both workspaces and sets up the Git pre-commit hook automatically.
 
 ## Everyday commands (run from the root)
 
-| Command                       | What it does                                                       |
-| ----------------------------- | ------------------------------------------------------------------ |
-| `pnpm dev`                    | Runs backend and frontend together (colour-coded output)           |
-| `pnpm dev:backend`            | Backend only, in watch mode                                        |
-| `pnpm dev:frontend`           | Frontend only, Vite dev server                                     |
-| `pnpm db:up`                  | Start the PostgreSQL container (for local dev without full Docker) |
-| `pnpm db:down`                | Stop the database container                                        |
-| `pnpm seed`                   | Seed the database (default user + sample invoices)                 |
-| `pnpm build`                  | Production build of both workspaces                                |
-| `pnpm test`                   | Backend unit tests                                                 |
-| `pnpm test:e2e`               | Backend API tests (spins up a throwaway PostgreSQL container)      |
-| `pnpm --filter frontend test` | Frontend user-behaviour tests (Vitest + RTL)                       |
-| `pnpm lint`                   | Lint both workspaces (no changes)                                  |
-| `pnpm lint:fix`               | Lint and auto-fix both workspaces                                  |
-| `pnpm format`                 | Format the whole repo with Prettier                                |
-| `pnpm format:check`           | Verify formatting without writing                                  |
+| Command             | What it does                                                       |
+| ------------------- | ------------------------------------------------------------------ |
+| `pnpm dev`          | Runs backend and frontend together (colour-coded output)           |
+| `pnpm dev:backend`  | Backend only, in watch mode                                        |
+| `pnpm dev:frontend` | Frontend only, Vite dev server                                     |
+| `pnpm db:up`        | Start the PostgreSQL container (for local dev without full Docker) |
+| `pnpm db:down`      | Stop the database container                                        |
+| `pnpm seed`         | Seed the database (default user + sample invoices)                 |
+| `pnpm build`        | Production build of both workspaces                                |
+| `pnpm test`         | Run all tests (backend + frontend)                                 |
+| `pnpm test:be`      | Backend unit + API tests (API tests spin up a throwaway Postgres)  |
+| `pnpm test:fe`      | Frontend user-behaviour tests (Vitest + RTL)                       |
+| `pnpm lint`         | Lint both workspaces (no changes)                                  |
+| `pnpm lint:fix`     | Lint and auto-fix both workspaces                                  |
+| `pnpm format`       | Format the whole repo with Prettier                                |
+| `pnpm format:check` | Verify formatting without writing                                  |
 
 ## Code quality
 

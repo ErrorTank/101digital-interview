@@ -14,11 +14,11 @@ import { User } from '../../src/database/entities/user.entity';
 export interface TestContext {
   app: INestApplication;
   container: StartedPostgreSqlContainer;
-  reviewer: { email: string; password: string };
+  demoUser: { email: string; password: string };
   token: string;
 }
 
-const reviewer = { email: 'reviewer@101digital.io', password: 'Password123!' };
+const demoUser = { email: 'demo@101digital.io', password: 'Password123!' };
 
 export async function createTestContext(): Promise<TestContext> {
   const container = await new PostgreSqlContainer('postgres:17-alpine').start();
@@ -32,8 +32,8 @@ export async function createTestContext(): Promise<TestContext> {
   process.env.DB_NAME = container.getDatabase();
   process.env.JWT_SECRET = 'test-secret';
   process.env.JWT_EXPIRES_IN = '3600';
-  process.env.SEED_USER_EMAIL = reviewer.email;
-  process.env.SEED_USER_PASSWORD = reviewer.password;
+  process.env.SEED_USER_EMAIL = demoUser.email;
+  process.env.SEED_USER_PASSWORD = demoUser.password;
 
   const moduleRef = await Test.createTestingModule({
     imports: [AppModule],
@@ -53,19 +53,19 @@ export async function createTestContext(): Promise<TestContext> {
 
   const dataSource = app.get(DataSource);
   await dataSource.getRepository(User).save({
-    email: reviewer.email,
-    passwordHash: await bcrypt.hash(reviewer.password, 10),
-    name: 'Reviewer',
+    email: demoUser.email,
+    passwordHash: await bcrypt.hash(demoUser.password, 10),
+    name: 'Demo User',
   });
 
   const login = await request(app.getHttpServer())
     .post('/auth/login')
-    .send(reviewer);
+    .send(demoUser);
 
   return {
     app,
     container,
-    reviewer,
+    demoUser,
     token: login.body.accessToken as string,
   };
 }

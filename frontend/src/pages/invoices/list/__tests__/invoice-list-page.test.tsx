@@ -86,6 +86,78 @@ describe('InvoiceListPage', () => {
     expect(screen.getByText('IV-100')).toBeInTheDocument();
   });
 
+  it('restores all invoices when the search is cleared', async () => {
+    seedInvoices([
+      makeInvoice({
+        invoiceNumber: 'IV-100',
+        customer: {
+          fullname: 'Alice',
+          email: 'a@x.io',
+          mobileNumber: null,
+          address: null,
+        },
+      }),
+      makeInvoice({
+        invoiceNumber: 'IV-200',
+        customer: {
+          fullname: 'Bob',
+          email: 'b@x.io',
+          mobileNumber: null,
+          address: null,
+        },
+      }),
+    ]);
+
+    const { user } = renderWithProviders(<ListHarness />, {
+      route: '/invoices',
+    });
+    await screen.findByText('IV-100');
+
+    await user.type(screen.getByLabelText(/search/i), 'Alice');
+    await waitFor(() =>
+      expect(screen.queryByText('IV-200')).not.toBeInTheDocument(),
+    );
+
+    await user.clear(screen.getByLabelText(/search/i));
+
+    await waitFor(() => expect(screen.getByText('IV-200')).toBeInTheDocument());
+    expect(screen.getByText('IV-100')).toBeInTheDocument();
+  });
+
+  it('cycles a column through ascending, descending, then unsorted', async () => {
+    seedInvoices([
+      makeInvoice({
+        invoiceNumber: 'IV-CHEAP',
+        invoiceDate: '2026-01-01',
+        totalAmount: 100,
+      }),
+      makeInvoice({
+        invoiceNumber: 'IV-PRICEY',
+        invoiceDate: '2026-06-01',
+        totalAmount: 900,
+      }),
+    ]);
+
+    const { user } = renderWithProviders(<ListHarness />, {
+      route: '/invoices',
+    });
+    await screen.findByText('IV-CHEAP');
+
+    const rowOrder = () =>
+      screen.getAllByText(/IV-(CHEAP|PRICEY)/).map((cell) => cell.textContent);
+
+    const amountHeader = screen.getByRole('columnheader', { name: /total/i });
+
+    await user.click(amountHeader);
+    await waitFor(() => expect(rowOrder()).toEqual(['IV-CHEAP', 'IV-PRICEY']));
+
+    await user.click(amountHeader);
+    await waitFor(() => expect(rowOrder()).toEqual(['IV-PRICEY', 'IV-CHEAP']));
+
+    await user.click(amountHeader);
+    await waitFor(() => expect(rowOrder()).toEqual(['IV-PRICEY', 'IV-CHEAP']));
+  });
+
   it('filters invoices by status', async () => {
     seedInvoices([
       makeInvoice({ invoiceNumber: 'IV-DRAFT', status: 'Draft' }),

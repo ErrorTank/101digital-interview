@@ -1,26 +1,26 @@
 # Assumptions & Decisions
 
-Where the specification left room for interpretation, these are the choices made and
-the reasoning behind them.
+These are the notable product and design choices made while building the app, and the
+reasoning behind them.
 
 ## Assumptions
 
-- **Repository style** — a monorepo was chosen (the spec allows either) for simpler
-  cloning, running, and reviewing.
+- **Repository style** — a monorepo keeps cloning, running, and working on the app
+  simple with a single install and one set of commands.
 - **Customer storage** — customer details are stored as **embedded fields on the
-  invoice** rather than a separate `customers` table (the spec explicitly allows
-  either). Invoices are point-in-time documents, so denormalising the customer keeps
-  reads simple and avoids coupling an invoice to a mutable customer record.
-- **Single line item** — as required, each invoice has exactly one line item, but the
-  schema models items as a separate 1-to-many table so multiple items are possible
-  later without a migration of existing data.
-- **Authorization** — "authentication and authorization" is satisfied with JWT
-  authentication and a guard on all `/invoices` routes. No role-based access control is
-  implemented because the spec describes a single reviewer user and no roles.
+  invoice** rather than a separate `customers` table. Invoices are point-in-time
+  documents, so denormalising the customer keeps reads simple and avoids coupling an
+  invoice to a mutable customer record.
+- **Single line item** — each invoice has exactly one line item, but the schema models
+  items as a separate 1-to-many table so multiple items are possible later without a
+  migration of existing data.
+- **Authorization** — access is protected by JWT authentication with a guard on all
+  `/invoices` routes. There is a single user and no roles, so role-based access control
+  is not implemented.
 - **Overdue is derived** — Overdue is computed at read time (`status != Paid` and
-  `dueDate < today`) and never written to the database, exactly as specified.
-- **`totalPaid`** — there is no payment feature in scope, so `totalPaid` defaults to 0
-  on creation (seed data includes varied paid amounts to exercise balance display).
+  `dueDate < today`) and never written to the database.
+- **`totalPaid`** — there is no payment feature, so `totalPaid` defaults to 0 on
+  creation (seed data includes varied paid amounts to exercise balance display).
 
 ## Decisions
 
@@ -31,7 +31,7 @@ the reasoning behind them.
   misconfiguration surfaces immediately rather than as a runtime surprise.
 - **Component library** — MUI (with MUI X DataGrid) was chosen for accessible,
   batteries-included components, with the DataGrid driving the list in server-side
-  mode to honour the server-side pagination requirement.
+  mode so pagination, sorting, and filtering all happen on the backend.
 
 ## Related docs
 

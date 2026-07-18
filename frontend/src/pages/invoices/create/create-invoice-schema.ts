@@ -36,4 +36,3 @@ export const createInvoiceSchema = z
   });
 
 export type CreateInvoiceFormValues = z.input<typeof createInvoiceSchema>;
-export type CreateInvoiceParsedValues = z.output<typeof createInvoiceSchema>;

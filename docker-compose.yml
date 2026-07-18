@@ -29,7 +29,7 @@ services:
       DB_NAME: ${DB_NAME:-simpleinvoice}
       JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-3600}
-      SEED_USER_EMAIL: ${SEED_USER_EMAIL:-reviewer@101digital.io}
+      SEED_USER_EMAIL: ${SEED_USER_EMAIL:-demo@101digital.io}
       SEED_USER_PASSWORD: ${SEED_USER_PASSWORD:-Password123!}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
     ports:
@@ -50,7 +50,7 @@ services:
       DB_USERNAME: ${DB_USERNAME:-simpleinvoice}
       DB_PASSWORD: ${DB_PASSWORD:-simpleinvoice}
       DB_NAME: ${DB_NAME:-simpleinvoice}
-      SEED_USER_EMAIL: ${SEED_USER_EMAIL:-reviewer@101digital.io}
+      SEED_USER_EMAIL: ${SEED_USER_EMAIL:-demo@101digital.io}
       SEED_USER_PASSWORD: ${SEED_USER_PASSWORD:-Password123!}
     depends_on:
       db:

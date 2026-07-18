@@ -41,8 +41,7 @@ Client stores the token and sends it on protected requests:
 
 - **Algorithm:** HS256, signed with `JWT_SECRET`.
 - **Payload:** `{ sub: <userId>, email }`.
-- **Expiry:** `JWT_EXPIRES_IN` seconds, **default `3600`** when unset — as required by
-  the specification.
+- **Expiry:** `JWT_EXPIRES_IN` seconds, **default `3600`** when unset.
 - Expiry is enforced by the strategy (`ignoreExpiration: false`).
 
 ## Password storage
